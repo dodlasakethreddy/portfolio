@@ -37,3 +37,4 @@ export const FigmaIcon: React.FC<{ className?: string }> = ({ className = "w-4 h
     <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"/>
   </svg>
 );
+

@@ -8,8 +8,6 @@ import {
   GraduationCap, 
   Mail, 
   FileText, 
-  Volume2, 
-  VolumeX, 
   Sparkles, 
   X, 
   ArrowRight,
@@ -24,6 +22,7 @@ interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenResume: () => void;
+  onSelectTab: (tab: string) => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
 }
@@ -32,6 +31,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   isOpen,
   onClose,
   onOpenResume,
+  onSelectTab,
   soundEnabled,
   onToggleSound,
 }) => {
@@ -45,9 +45,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         e.preventDefault();
         if (isOpen) {
           onClose();
-        } else {
-          sounds.playModal();
-          // parent opens
         }
       }
       if (e.key === 'Escape' && isOpen) {
@@ -65,15 +62,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     sounds.playClick();
     callback();
     onClose();
-  };
-
-  const jumpTo = (sectionId: string) => {
-    handleAction(() => {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
   };
 
   const copyEmail = () => {
@@ -97,13 +85,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   };
 
   const items = [
-    { label: 'Jump to Hero', section: 'hero', icon: Terminal, category: 'Navigation' },
-    { label: 'Jump to About Dodla Saketh Reddy', section: 'about', icon: User, category: 'Navigation' },
-    { label: 'Explore Technical Skills (25+)', section: 'skills', icon: Layers, category: 'Navigation' },
-    { label: 'Test Employee Attrition ML Simulator', section: 'ml-demo', icon: BrainCircuit, category: 'Machine Learning' },
-    { label: 'View Featured Projects', section: 'projects', icon: Terminal, category: 'Navigation' },
-    { label: 'Academic Standing (NIAT 10.00 CGPA)', section: 'education', icon: GraduationCap, category: 'Education' },
-    { label: 'Get in Touch / Contact', section: 'contact', icon: Mail, category: 'Contact' },
+    { label: 'Overview & Developer CLI (1)', tab: 'overview', icon: Terminal, category: 'Workspace' },
+    { label: 'About Dodla Saketh Reddy (2)', tab: 'about', icon: User, category: 'Biography' },
+    { label: 'Technical Skills Matrix (3)', tab: 'skills', icon: Layers, category: 'Capabilities' },
+    { label: 'Live Employee Attrition ML Lab (4)', tab: 'ml-lab', icon: BrainCircuit, category: 'Machine Learning' },
+    { label: 'Featured Projects Explorer (5)', tab: 'projects', icon: Terminal, category: 'Projects' },
+    { label: 'Academic Standing & Coursework (6)', tab: 'education', icon: GraduationCap, category: 'Education' },
+    { label: 'Get in Touch / Dispatch (7)', tab: 'contact', icon: Mail, category: 'Contact' },
   ];
 
   const filteredItems = items.filter(i => 
@@ -112,41 +100,41 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
       <div 
         className="w-full max-w-xl rounded-2xl bg-[#0b101c] border border-cyan-500/30 shadow-2xl shadow-cyan-500/10 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/10 bg-[#0e1424]">
-          <Search className="w-5 h-5 text-cyan-400" />
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-white/10 bg-[#0e1424]">
+          <Search className="w-4 h-4 text-cyan-400" />
           <input
             autoFocus
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type a command or jump to section..."
-            className="flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none font-mono"
+            placeholder="Type a command or switch tab..."
+            className="flex-1 bg-transparent text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none font-mono"
           />
           <button
             onClick={onClose}
             className="p-1 rounded bg-slate-800 text-slate-400 hover:text-white transition-colors"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Results list */}
-        <div className="p-2 max-h-80 overflow-y-auto space-y-1">
+        <div className="p-2 max-h-80 overflow-y-auto space-y-1 scrollbar-thin">
           
-          <div className="px-3 py-1.5 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+          <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">
             Quick Actions
           </div>
 
           {/* Quick Resume */}
           <button
             onClick={() => handleAction(onOpenResume)}
-            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors group"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors group"
           >
             <div className="flex items-center gap-2.5">
               <FileText className="w-4 h-4 text-cyan-400" />
@@ -158,7 +146,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {/* Copy Email */}
           <button
             onClick={copyEmail}
-            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors group"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors group"
           >
             <div className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-violet-400" />
@@ -167,10 +155,25 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 opacity-50" />}
           </button>
 
+          {/* Sound Toggle */}
+          <button
+            onClick={() => {
+              onToggleSound();
+              sounds.playClick();
+            }}
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors"
+          >
+            <div className="flex items-center gap-2.5">
+              <Sparkles className="w-4 h-4 text-emerald-400" />
+              <span>Toggle Audio SFX ({soundEnabled ? 'Enabled' : 'Muted'})</span>
+            </div>
+            <span className="text-[10px] font-mono text-cyan-400">{soundEnabled ? 'Turn OFF' : 'Turn ON'}</span>
+          </button>
+
           {/* Confetti Easter Egg */}
           <button
             onClick={fireConfetti}
-            className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors group"
+            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs text-slate-200 hover:bg-cyan-500/15 hover:text-cyan-300 transition-colors group"
           >
             <div className="flex items-center gap-2.5">
               <Sparkles className="w-4 h-4 text-amber-400" />
@@ -179,8 +182,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             <span className="text-[10px] font-mono text-amber-400">✨ Party</span>
           </button>
 
-          <div className="px-3 pt-3 pb-1 text-[11px] font-mono uppercase tracking-wider text-slate-500">
-            Navigation
+          <div className="px-3 pt-2.5 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+            Workspace Tabs
           </div>
 
           {filteredItems.map((item, idx) => {
@@ -188,11 +191,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             return (
               <button
                 key={idx}
-                onClick={() => jumpTo(item.section)}
+                onClick={() => {
+                  handleAction(() => onSelectTab(item.tab));
+                }}
                 className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
               >
                 <div className="flex items-center gap-2.5">
-                  <Icon className="w-4 h-4 text-slate-400" />
+                  <Icon className="w-3.5 h-3.5 text-slate-400" />
                   <span>{item.label}</span>
                 </div>
                 <span className="text-[10px] font-mono text-slate-500">
@@ -204,8 +209,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-4 py-2 bg-[#090d16] border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
-          <span>Navigate with arrow keys • Enter to select</span>
+        <div className="px-4 py-2 bg-[#090d16] border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-500">
+          <span>Navigate with 1-7 • Enter to select</span>
           <span className="text-cyan-400">ESC to close</span>
         </div>
 
