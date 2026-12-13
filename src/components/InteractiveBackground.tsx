@@ -50,7 +50,7 @@ export const InteractiveBackground: React.FC = () => {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    const colors = ['#00f2fe', '#4facfe', '#8b5cf6', '#ec4899', '#10b981'];
+    const colors = ['#06B6D4', '#22D3EE', '#6366F1', '#818CF8', '#10B981'];
     let particles: Particle[] = [];
 
     const initParticles = () => {
@@ -115,7 +115,7 @@ export const InteractiveBackground: React.FC = () => {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = '#38bdf8';
+            ctx.strokeStyle = '#06B6D4';
             ctx.globalAlpha = (1 - dist2 / maxDist) * 0.15;
             ctx.lineWidth = 0.8;
             ctx.stroke();
@@ -127,7 +127,7 @@ export const InteractiveBackground: React.FC = () => {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = '#00f2fe';
+          ctx.strokeStyle = '#22D3EE';
           ctx.globalAlpha = (1 - dist / mouse.radius) * 0.35;
           ctx.lineWidth = 1;
           ctx.stroke();

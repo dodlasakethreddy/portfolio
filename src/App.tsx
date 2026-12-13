@@ -64,11 +64,11 @@ export function App() {
             break;
           case '4':
             e.preventDefault();
-            handleSelectTab('ml-lab');
+            handleSelectTab('projects');
             break;
           case '5':
             e.preventDefault();
-            handleSelectTab('projects');
+            handleSelectTab('ml-lab');
             break;
           case '6':
             e.preventDefault();
@@ -89,7 +89,7 @@ export function App() {
   }, [isCommandOpen, isResumeOpen]);
 
   return (
-    <div className="h-screen w-screen max-h-screen max-w-full overflow-hidden flex flex-col bg-[#05070e] text-slate-100 select-none">
+    <div className="h-screen w-screen max-h-screen max-w-full overflow-hidden flex flex-col bg-navy-950 text-slate-100 select-none">
       
       {/* Dynamic Interactive Neural Particle Canvas */}
       <InteractiveBackground />

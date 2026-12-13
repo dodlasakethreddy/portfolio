@@ -29,6 +29,18 @@ export interface SkillItem {
   highlight?: boolean;
 }
 
+export interface EducationMilestone {
+  institution: string;
+  degree: string;
+  period: string;
+  status: string;
+  isCurrent?: boolean;
+  grade: string;
+  gradeSubtext?: string;
+  points: string[];
+  tags: string[];
+}
+
 export interface EducationItem {
   degree: string;
   institution: string;

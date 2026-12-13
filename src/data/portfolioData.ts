@@ -1,4 +1,4 @@
-import { Project, SkillItem, EducationItem, StatItem } from '../types/portfolio';
+import { Project, SkillItem, EducationItem, EducationMilestone, StatItem } from '../types/portfolio';
 
 export const PERSONAL_INFO = {
   name: "Dodla Saketh Reddy",
@@ -323,6 +323,48 @@ def run_detection(frame, net, output_layers, conf_threshold=0.5):
       "Sorting visualizer: QuickSort, MergeSort, HeapSort with comparison counters",
       "Live algorithmic complexity (Big O time & space) inspector"
     ]
+  }
+];
+
+export const EDUCATION_MILESTONES: EducationMilestone[] = [
+  {
+    institution: "NxtWave Institute of Advanced Technologies (NIAT)",
+    degree: "B.Tech in Computer Science and Engineering",
+    period: "August 2024 – August 2028",
+    status: "Current Standing (Pursuing)",
+    isCurrent: true,
+    grade: "CGPA 9.2 / 10.00",
+    gradeSubtext: "Semester standing",
+    points: [
+      "Specializing in Full-Stack Web Architecture, Machine Learning pipelines, and Data Structures."
+    ],
+    tags: ["#Data Structures", "#Full-Stack Web", "#Machine Learning"]
+  },
+  {
+    institution: "Sri Chaitanya Junior College",
+    degree: "Intermediate (MPC – Mathematics, Physics, Chemistry)",
+    period: "June 2022 – April 2024",
+    status: "Status: Completed",
+    isCurrent: false,
+    grade: "97%",
+    gradeSubtext: "Board Score",
+    points: [
+      "Mastered advanced Mathematics, Calculus, Mechanics, and Analytical Physics."
+    ],
+    tags: ["#Mathematics", "#Physics", "#Analytical Logic"]
+  },
+  {
+    institution: "Keshava Reddy School",
+    degree: "Secondary School Education (Class X)",
+    period: "Completed April 2022",
+    status: "Status: Completed",
+    isCurrent: false,
+    grade: "GPA 9.5",
+    gradeSubtext: "State Board Score",
+    points: [
+      "Secondary School Certification, Algorithmic Foundations, Mathematics & Science Excellence."
+    ],
+    tags: ["#Mathematics", "#General Science", "#Computer Fundamentals"]
   }
 ];
 

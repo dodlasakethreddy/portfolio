@@ -115,12 +115,12 @@ export const Skills: React.FC = () => {
         
         {/* Section Header */}
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-mono mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-indigo/10 border border-neon-indigo/30 text-neon-indigo-bright text-xs font-mono mb-2">
+            <Sparkles className="w-3.5 h-3.5 text-neon-indigo-bright" />
             <span>TECHNICAL CAPABILITIES</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-white tracking-tight">
-            Skills & <span className="text-gradient-violet">Technologies</span>
+            Skills & <span className="text-gradient-indigo">Technologies</span>
           </h2>
           <p className="mt-1 text-slate-400 max-w-2xl text-xs sm:text-sm">
             25+ programming languages, frameworks, predictive machine learning libraries, and databases.
@@ -131,7 +131,7 @@ export const Skills: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-3 mb-6">
           
           {/* Category Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto w-full md:w-auto p-1 bg-[#0a0f1d] border border-white/10 rounded-2xl scrollbar-none">
+          <div className="flex items-center gap-1 overflow-x-auto w-full md:w-auto p-1 bg-navy-800 border border-white/10 rounded-2xl scrollbar-none">
             {categories.map((cat) => {
               const active = selectedCategory === cat.id;
               return (
@@ -143,13 +143,13 @@ export const Skills: React.FC = () => {
                   }}
                   className={`px-3 py-1 rounded-xl text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${
                     active
-                      ? 'bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-semibold shadow-md shadow-cyan-500/20'
+                      ? 'bg-gradient-to-r from-electric-cyan to-neon-indigo text-white font-semibold shadow-md shadow-electric-cyan/20'
                       : 'text-slate-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span className={`text-[9px] px-1.5 py-0.2 rounded-full ${
-                    active ? 'bg-black/30 text-white' : 'bg-slate-800 text-slate-400'
+                    active ? 'bg-navy-950/50 text-white' : 'bg-navy-700 text-slate-400'
                   }`}>
                     {cat.count}
                   </span>
@@ -166,7 +166,7 @@ export const Skills: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filter skills (e.g. YOLO, React)..."
-              className="w-full pl-9 pr-3 py-1.5 bg-[#0a0f1d] border border-white/10 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400 transition-colors font-mono"
+              className="w-full pl-9 pr-3 py-1.5 bg-navy-800 border border-white/10 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-electric-cyan transition-colors font-mono"
             />
           </div>
 
@@ -179,9 +179,9 @@ export const Skills: React.FC = () => {
             return (
               <div
                 key={index}
-                className={`p-3.5 rounded-2xl bg-[#090d18] border transition-all duration-200 group flex flex-col justify-between ${
+                className={`p-3.5 rounded-2xl bg-navy-800 border transition-all duration-200 group flex flex-col justify-between ${
                   isHighlight
-                    ? 'border-cyan-500/20 hover:border-cyan-400/60 hover:shadow-lg hover:shadow-cyan-500/10'
+                    ? 'border-electric-cyan/20 hover:border-electric-cyan/50 hover:shadow-lg hover:shadow-electric-cyan/10'
                     : 'border-white/5 hover:border-white/20'
                 }`}
               >
@@ -189,8 +189,8 @@ export const Skills: React.FC = () => {
                   <div className="flex items-center justify-between mb-2">
                     <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110 ${
                       isHighlight
-                        ? 'bg-cyan-500/15 border border-cyan-500/30 text-cyan-400'
-                        : 'bg-slate-800/80 border border-white/5 text-slate-300'
+                        ? 'bg-electric-cyan/15 border border-electric-cyan/30 text-electric-cyan'
+                        : 'bg-navy-700 border border-white/5 text-slate-300'
                     }`}>
                       {renderSkillIcon(skill.iconName)}
                     </div>
@@ -199,7 +199,7 @@ export const Skills: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-semibold text-xs text-white group-hover:text-cyan-300 transition-colors font-display">
+                  <h3 className="font-semibold text-xs text-white group-hover:text-electric-cyan transition-colors font-display">
                     {skill.name}
                   </h3>
                   <p className="text-[10px] font-mono text-slate-500 capitalize mt-0.5">
@@ -211,14 +211,14 @@ export const Skills: React.FC = () => {
                 <div className="mt-3 pt-2.5 border-t border-white/5">
                   <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 mb-1">
                     <span>Proficiency</span>
-                    <span className="text-cyan-400">{skill.proficiency}%</span>
+                    <span className="text-electric-cyan">{skill.proficiency}%</span>
                   </div>
-                  <div className="w-full h-1 rounded-full bg-slate-800/80 overflow-hidden">
+                  <div className="w-full h-1 rounded-full bg-navy-700 overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isHighlight
-                          ? 'bg-gradient-to-r from-cyan-400 to-violet-500'
-                          : 'bg-slate-500 group-hover:bg-cyan-400'
+                          ? 'bg-gradient-to-r from-electric-cyan to-neon-indigo'
+                          : 'bg-slate-500 group-hover:bg-electric-cyan'
                       }`}
                       style={{ width: `${skill.proficiency}%` }}
                     />

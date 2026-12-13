@@ -149,23 +149,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
             
             {/* Top Pill: Location & Live Clock */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-cyan/10 border border-electric-cyan/30 text-electric-cyan text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Available for Opportunities</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 border border-white/10 text-slate-300 text-xs font-mono">
-                <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-800/80 border border-white/10 text-slate-300 text-xs font-mono">
+                <MapPin className="w-3.5 h-3.5 text-electric-cyan" />
                 <span>Vikarabad, Telangana</span>
                 <span className="text-slate-600">|</span>
-                <Clock className="w-3 h-3 text-violet-400 ml-0.5" />
+                <Clock className="w-3 h-3 text-neon-indigo-bright ml-0.5" />
                 <span>{localTime || 'IST'}</span>
               </div>
             </div>
 
             {/* Main Headline */}
             <div>
-              <p className="font-mono text-cyan-400 text-xs sm:text-sm tracking-widest uppercase font-semibold mb-1 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-cyan-400 animate-spin-slow" />
+              <p className="font-mono text-electric-cyan text-xs sm:text-sm tracking-widest uppercase font-semibold mb-1 flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-electric-cyan animate-spin-slow" />
                 Hello World, I'm
               </p>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-display tracking-tight text-white leading-[1.1]">
@@ -175,10 +175,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
               {/* Typewriter text */}
               <div className="mt-2 sm:mt-3 flex items-center gap-2 text-lg sm:text-2xl font-display font-medium text-slate-300">
                 <span className="text-slate-400">Crafting</span>
-                <span className="text-gradient-violet font-semibold min-h-[32px] inline-block">
+                <span className="text-gradient-indigo font-semibold min-h-[32px] inline-block">
                   {displayText}
                 </span>
-                <span className="w-0.5 h-5 bg-cyan-400 animate-pulse" />
+                <span className="w-0.5 h-5 bg-electric-cyan animate-pulse" />
               </div>
             </div>
 
@@ -199,7 +199,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                   sounds.playClick();
                   if (onSelectTab) onSelectTab('projects');
                 }}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-[1.02] transition-all"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-electric-cyan to-neon-indigo text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-electric-cyan/20 hover:shadow-electric-cyan/30 hover:scale-[1.02] transition-all"
               >
                 <span>Explore Projects</span>
                 <ArrowRight className="w-4 h-4" />
@@ -210,9 +210,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                   sounds.playClick();
                   if (onSelectTab) onSelectTab('ml-lab');
                 }}
-                className="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/30 hover:border-cyan-400 text-cyan-300 font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-cyan-500/10 transition-all"
+                className="px-4 py-2.5 rounded-xl bg-navy-800/90 border border-electric-cyan/30 hover:border-electric-cyan/40 text-electric-cyan font-semibold text-xs sm:text-sm flex items-center gap-2 hover:bg-electric-cyan/10 transition-all"
               >
-                <BrainCircuit className="w-4 h-4 text-cyan-400" />
+                <BrainCircuit className="w-4 h-4 text-electric-cyan" />
                 <span>Live ML Simulator</span>
               </button>
 
@@ -221,7 +221,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                   sounds.playModal();
                   onOpenResume();
                 }}
-                className="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-white/10 hover:border-white/30 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-2 hover:text-white transition-all"
+                className="px-4 py-2.5 rounded-xl bg-navy-800/90 border border-white/10 hover:border-white/30 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-2 hover:text-white transition-all"
               >
                 <Download className="w-4 h-4 text-slate-400" />
                 <span>Resume</span>
@@ -233,7 +233,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
               {STATS.map((stat, idx) => (
                 <div 
                   key={idx}
-                  className="p-2.5 rounded-xl bg-slate-900/50 border border-white/5 hover:border-cyan-500/30 transition-colors"
+                  className="p-2.5 rounded-xl bg-navy-800/50 border border-white/5 hover:border-electric-cyan/30 transition-colors"
                 >
                   <div className="text-lg sm:text-xl font-bold font-display text-white text-gradient-cyan">
                     {stat.value}
@@ -252,10 +252,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
 
           {/* Right Column: Interactive Code Terminal Card */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-2xl bg-[#090d16] border border-cyan-500/20 shadow-2xl shadow-black/80 overflow-hidden">
+            <div className="relative rounded-2xl bg-navy-800 border border-electric-cyan/20 shadow-2xl shadow-navy-950/80 overflow-hidden hud-grid">
               
               {/* Window Header Bar */}
-              <div className="flex items-center justify-between px-4 py-2.5 bg-[#0d1322] border-b border-white/10">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-navy-700 border-b border-white/10">
                 <div className="flex items-center gap-2">
                   <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                   <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -273,7 +273,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
               </div>
 
               {/* Tabs */}
-              <div className="flex items-center px-2 pt-2 bg-[#0b101c] border-b border-white/5 font-mono text-xs overflow-x-auto">
+              <div className="flex items-center px-2 pt-2 bg-navy-800 border-b border-white/5 font-mono text-xs overflow-x-auto">
                 <button
                   onClick={() => {
                     sounds.playClick();
@@ -281,11 +281,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                   }}
                   className={`px-3 py-1 rounded-t-lg transition-colors flex items-center gap-1.5 border-t border-l border-r ${
                     activeCodeTab === 'config'
-                      ? 'bg-[#090d16] text-cyan-300 border-cyan-500/30'
+                      ? 'bg-navy-800 text-electric-cyan border-electric-cyan/30'
                       : 'border-transparent text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <Code2 className="w-3 h-3 text-cyan-400" />
+                  <Code2 className="w-3 h-3 text-electric-cyan" />
                   <span>saketh.config.ts</span>
                 </button>
                 <button
@@ -295,11 +295,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                   }}
                   className={`px-3 py-1 rounded-t-lg transition-colors flex items-center gap-1.5 border-t border-l border-r ${
                     activeCodeTab === 'ml'
-                      ? 'bg-[#090d16] text-violet-300 border-violet-500/30'
+                      ? 'bg-navy-800 text-neon-indigo-bright border-neon-indigo/30'
                       : 'border-transparent text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <BrainCircuit className="w-3 h-3 text-violet-400" />
+                  <BrainCircuit className="w-3 h-3 text-neon-indigo-bright" />
                   <span>ml_pipeline.py</span>
                 </button>
                 <button
@@ -309,7 +309,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                   }}
                   className={`px-3 py-1 rounded-t-lg transition-colors flex items-center gap-1.5 border-t border-l border-r ${
                     activeCodeTab === 'terminal'
-                      ? 'bg-[#090d16] text-emerald-300 border-emerald-500/30'
+                      ? 'bg-navy-800 text-emerald-300 border-emerald-500/30'
                       : 'border-transparent text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -326,7 +326,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                       1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10
                     </div>
                     <div className="flex-1">
-                      <p><span className="text-violet-400">export const</span> <span className="text-cyan-300">developerProfile</span> = {'{'}</p>
+                      <p><span className="text-neon-indigo-bright">export const</span> <span className="text-electric-cyan">developerProfile</span> = {'{'}</p>
                       <p className="pl-3">name: <span className="text-emerald-300">"Dodla Saketh Reddy"</span>,</p>
                       <p className="pl-3">role: <span className="text-emerald-300">"Full-Stack Dev & AI/ML Enthusiast"</span>,</p>
                       <p className="pl-3">institution: <span className="text-emerald-300">"NIAT Hyderabad"</span>,</p>
@@ -334,7 +334,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                       <p className="pl-3">academicCGPA: <span className="text-amber-300 font-bold">10.00</span>,</p>
                       <p className="pl-3">location: <span className="text-emerald-300">"Vikarabad, Telangana, India"</span>,</p>
                       <p className="pl-3">coreLanguages: [<span className="text-emerald-300">"Python"</span>, <span className="text-emerald-300">"C++"</span>, <span className="text-emerald-300">"JavaScript"</span>],</p>
-                      <p className="pl-3">passion: <span className="text-cyan-300">"Practical real-world solutions"</span></p>
+                      <p className="pl-3">passion: <span className="text-electric-cyan">"Practical real-world solutions"</span></p>
                       <p>{'};'}</p>
                     </div>
                   </div>
@@ -349,13 +349,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                       1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9
                     </div>
                     <div className="flex-1">
-                      <p><span className="text-violet-400">from</span> sklearn.linear_model <span className="text-violet-400">import</span> LogisticRegression</p>
-                      <p><span className="text-violet-400">from</span> sklearn.preprocessing <span className="text-violet-400">import</span> StandardScaler</p>
+                      <p><span className="text-neon-indigo-bright">from</span> sklearn.linear_model <span className="text-neon-indigo-bright">import</span> LogisticRegression</p>
+                      <p><span className="text-neon-indigo-bright">from</span> sklearn.preprocessing <span className="text-neon-indigo-bright">import</span> StandardScaler</p>
                       <p className="mt-1"><span className="text-slate-500"># Train Employee Attrition Model</span></p>
                       <p>scaler = StandardScaler()</p>
                       <p>clf = LogisticRegression(class_weight=<span className="text-emerald-300">'balanced'</span>)</p>
                       <p>clf.fit(X_train, y_train)</p>
-                      <p className="mt-1 text-cyan-300"># Evaluation: 88.6% Acc • 0.912 AUC</p>
+                      <p className="mt-1 text-electric-cyan"># Evaluation: 88.6% Acc • 0.912 AUC</p>
                       <p className="text-emerald-400 font-semibold mt-1">print(f"Model deployed with 88.6% accuracy!")</p>
                     </div>
                   </div>
@@ -371,7 +371,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                         key={idx}
                         className={
                           line.startsWith('>')
-                            ? 'text-cyan-400 font-semibold'
+                            ? 'text-electric-cyan font-semibold'
                             : line.includes('CGPA')
                             ? 'text-emerald-300 font-bold'
                             : 'text-slate-300'
@@ -393,7 +393,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
                     />
                     <button
                       type="submit"
-                      className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] hover:bg-cyan-500/30 transition-colors flex items-center gap-1"
+                      className="px-2 py-0.5 rounded bg-electric-cyan/20 text-electric-cyan text-[10px] hover:bg-electric-cyan/20 transition-colors flex items-center gap-1"
                     >
                       <Play className="w-2.5 h-2.5" />
                       Run
@@ -403,12 +403,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume, onSelectTab }) => {
               )}
 
               {/* Bottom footer status */}
-              <div className="px-3 py-2 bg-[#070b14] border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-400">
+              <div className="px-3 py-2 bg-navy-950 border-t border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-400">
                 <span className="flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   <span>TypeScript 5.7 • Node 22 • Python 3.11</span>
                 </span>
-                <span className="text-cyan-400">UTF-8</span>
+                <span className="text-electric-cyan">UTF-8</span>
               </div>
 
             </div>

@@ -1,13 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { 
   GitBranch, 
-  Terminal, 
   Clock, 
-  CheckCircle2, 
   Volume2, 
   VolumeX, 
-  Command, 
-  Sparkles,
   Award
 } from 'lucide-react';
 import { sounds } from '../utils/soundEffects';
@@ -46,81 +42,69 @@ export const StatusBar: React.FC<StatusBarProps> = ({
   }, []);
 
   return (
-    <footer className="h-8 bg-[#04060c] border-t border-cyan-500/20 px-3 sm:px-4 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none z-40 flex-shrink-0">
+    <footer className="h-8 bg-[#070A12] border-t border-white/[0.08] px-4 sm:px-6 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none z-40 flex-shrink-0">
       
-      {/* Left side: Branch & Active Tab */}
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-1.5 text-cyan-400">
-          <GitBranch className="w-3.5 h-3.5" />
-          <span className="font-semibold">main</span>
+      {/* ─── Left: Status Telemetry ─── */}
+      <div className="flex items-center gap-2.5">
+        <span className="text-[#06B6D4] font-semibold flex items-center gap-1">
+          main
+        </span>
+
+        <span className="text-slate-700">|</span>
+
+        <div className="flex items-center gap-1.5 text-emerald-400">
+          <GitBranch className="w-3 h-3 text-[#10B981]" />
+          <span className="text-slate-400">view:</span>
+          <span className="text-emerald-400 font-medium capitalize">
+            {activeTab === 'education' ? 'Education' : activeTab}
+          </span>
         </div>
 
         <span className="text-slate-700 hidden sm:inline">|</span>
 
-        <div className="hidden sm:flex items-center gap-1.5 text-slate-300">
-          <Terminal className="w-3 h-3 text-cyan-400" />
-          <span className="text-slate-500">view:</span>
-          <span className="text-cyan-300 capitalize font-medium">{activeTab}</span>
-        </div>
-
-        <span className="text-slate-700 hidden md:inline">|</span>
-
-        <div className="hidden md:flex items-center gap-1.5 text-emerald-400">
-          <Award className="w-3 h-3 text-emerald-400" />
-          <span>NIAT CSE '28 • CGPA 10.00</span>
-        </div>
+        <span className="text-slate-400 hidden sm:inline">
+          NIAT CSE '28 • CGPA 9.20
+        </span>
       </div>
 
-      {/* Center: Keyboard Navigation Hints */}
-      <div className="hidden lg:flex items-center gap-2 text-slate-500 text-[10px]">
-        <span>Press</span>
-        <kbd className="px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-cyan-300 font-bold">1-7</kbd>
-        <span>to switch tabs</span>
-        <span className="text-slate-700">•</span>
-        <button
-          onClick={() => {
-            sounds.playClick();
-            onOpenCommand();
-          }}
-          className="flex items-center gap-1 text-slate-400 hover:text-cyan-300 transition-colors"
-        >
-          <kbd className="px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-slate-300 font-bold">Ctrl K</kbd>
-          <span>Command Menu</span>
-        </button>
+      {/* ─── Center: Key-binding Tips ─── */}
+      <div className="hidden lg:flex items-center gap-4 text-slate-400 text-[10px]">
+        <span><strong className="text-slate-300 font-mono">[1-7]</strong> Navigate</span>
+        <span><strong className="text-slate-300 font-mono">[Tab]</strong> Cycle</span>
+        <span><strong className="text-slate-300 font-mono">[Esc]</strong> Menu</span>
       </div>
 
-      {/* Right side: Time, Audio & Status */}
+      {/* ─── Right: Audio, Time & Ready ─── */}
       <div className="flex items-center gap-3">
         
-        {/* Audio Toggle in Status Bar */}
+        {/* SFX Status */}
         <button
           onClick={onToggleSound}
           title={soundEnabled ? 'Mute SFX' : 'Enable SFX'}
-          className="flex items-center gap-1 hover:text-cyan-300 transition-colors"
+          className="flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
         >
           {soundEnabled ? (
-            <Volume2 className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+            <Volume2 className="w-3.5 h-3.5 text-[#06B6D4] animate-pulse" />
           ) : (
             <VolumeX className="w-3.5 h-3.5 text-slate-500" />
           )}
-          <span className="text-[10px] hidden sm:inline">{soundEnabled ? 'SFX On' : 'SFX Off'}</span>
+          <span className="text-[10px]">{soundEnabled ? 'SFX On' : 'SFX Off'}</span>
         </button>
 
         <span className="text-slate-700">|</span>
 
         {/* Live IST Clock */}
         <div className="flex items-center gap-1 text-slate-300">
-          <Clock className="w-3 h-3 text-violet-400" />
-          <span className="font-semibold text-slate-200">{localTime || 'IST'}</span>
-          <span className="text-slate-500 text-[9px] hidden sm:inline">IST</span>
+          <span>{localTime || '03:34:15 AM'}</span>
+          <span className="text-slate-500 text-[10px]">IST</span>
         </div>
 
-        <span className="text-slate-700 hidden sm:inline">|</span>
+        <span className="text-slate-700">|</span>
 
-        {/* Ready indicator */}
-        <div className="hidden sm:flex items-center gap-1.5 text-emerald-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-          <span className="text-[10px]">Ready</span>
+        {/* Ready Indicator */}
+        <div className="flex items-center gap-1.5 text-[#10B981]">
+          <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+          <span className="text-[10px] font-semibold">Ready</span>
         </div>
 
       </div>
