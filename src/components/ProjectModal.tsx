@@ -1,96 +1,121 @@
-import React, { useState } from 'react';
-import { 
-  X, 
-  ExternalLink, 
-  Layers, 
-  Cpu, 
-  Code2, 
-  CheckCircle2, 
-  Copy, 
-  Check, 
-  BarChart, 
-  Workflow 
+import React, { useEffect, useState } from 'react';
+import {
+  BrainCircuit,
+  Check,
+  CheckCircle2,
+  Code2,
+  Copy,
+  Layers,
+  Workflow,
+  X,
 } from 'lucide-react';
+import { Project } from '../data';
 import { GithubIcon } from './Icons';
-import { Project } from '../types/portfolio';
-import { sounds } from '../utils/soundEffects';
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
+  onJumpToSimulator: () => void;
 }
 
-export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+export const ProjectModal: React.FC<ProjectModalProps> = ({
+  project,
+  onClose,
+  onJumpToSimulator,
+}) => {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!project) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [project, onClose]);
 
   if (!project) return null;
 
   const copySnippet = () => {
-    if (project.codeSnippet) {
-      navigator.clipboard.writeText(project.codeSnippet.code);
-      setCopied(true);
-      sounds.playClick();
-      setTimeout(() => setCopied(false), 2000);
-    }
+    if (!project.codeSnippet) return;
+    navigator.clipboard.writeText(project.codeSnippet.code);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div 
-        className="relative w-full max-w-4xl rounded-3xl bg-[#090e1a] border border-cyan-500/30 shadow-2xl shadow-cyan-500/10 overflow-hidden my-8"
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-modal-title"
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/70 backdrop-blur-sm overflow-y-auto"
+    >
+      <div
         onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-4xl rounded-3xl bg-bg-secondary border border-line-strong shadow-card-hover overflow-hidden my-auto animate-modal-in"
       >
-        {/* Header Bar */}
-        <div className="px-6 py-4 bg-[#0d1424] border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-cyan-400" />
-            <span className="text-xs font-mono uppercase text-cyan-400 font-semibold tracking-wider">
-              Project Deep Dive & Architecture
+        {/* Modal Header */}
+        <div className="px-6 py-4 bg-bg-elevated/70 border-b border-line-subtle flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-accent-primary" />
+            <span className="font-mono text-xs uppercase tracking-wider text-accent-primary font-semibold">
+              Project Architecture &amp; Details
             </span>
           </div>
-
           <button
-            onClick={() => {
-              sounds.playClick();
-              onClose();
-            }}
-            className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white transition-colors"
+            type="button"
+            onClick={onClose}
+            aria-label="Close project modal"
+            className="p-2 rounded-xl bg-bg-secondary border border-line-subtle text-ink-secondary hover:text-ink-primary transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Content Body */}
-        <div className="p-6 sm:p-8 space-y-6 max-h-[80vh] overflow-y-auto">
-          
-          {/* Title & Tagline */}
+        {/* Modal Body */}
+        <div className="p-6 sm:p-8 max-h-[82vh] overflow-y-auto space-y-6">
           <div>
-            <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 uppercase">
+            <div className="flex flex-wrap items-center gap-2 mb-2.5">
+              <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold uppercase bg-accent-primary-soft text-accent-primary border border-line-strong">
                 {project.category}
               </span>
               {project.featured && (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold bg-accent-emerald-soft text-accent-emerald border border-accent-emerald/30">
                   Featured
                 </span>
               )}
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-extrabold font-display text-white">
+            <h2
+              id="project-modal-title"
+              className="font-display text-2xl sm:text-3xl font-bold text-ink-primary"
+            >
               {project.title}
             </h2>
-            <p className="text-sm font-mono text-cyan-400/90 mt-1">
+            <p className="font-mono text-xs sm:text-sm text-accent-primary mt-1.5">
               {project.tagline}
             </p>
           </div>
 
           {/* Metrics Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {project.metrics.map((m, idx) => (
-              <div key={idx} className="p-3 rounded-xl bg-slate-900/60 border border-white/5">
-                <span className="text-[11px] font-mono text-slate-400 block">{m.label}</span>
-                <span className="text-lg font-bold font-display text-white text-gradient-cyan mt-0.5 block">
-                  {m.value}
+            {project.metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="p-3.5 rounded-2xl bg-bg-elevated/70 border border-line-subtle"
+              >
+                <span className="block font-mono text-[11px] text-ink-muted">
+                  {metric.label}
+                </span>
+                <span className="block font-display text-base sm:text-lg font-bold text-ink-primary mt-0.5">
+                  {metric.value}
                 </span>
               </div>
             ))}
@@ -98,39 +123,42 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Overview */}
           <div>
-            <h3 className="text-sm font-bold font-display text-white uppercase tracking-wider mb-2 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-cyan-400" />
-              Detailed Overview
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted mb-2 inline-flex items-center gap-2">
+              <Layers className="w-4 h-4 text-accent-primary" />
+              Overview
             </h3>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-ink-secondary leading-relaxed">
               {project.fullDescription}
             </p>
           </div>
 
-          {/* Architecture Overview */}
+          {/* Architecture Flow */}
           {project.architectureOverview && (
-            <div className="p-4 rounded-2xl bg-[#0c1220] border border-cyan-500/20">
-              <h3 className="text-xs font-mono font-semibold text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+            <div className="p-4 rounded-2xl bg-bg-elevated/60 border border-line-subtle">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-accent-primary mb-2 inline-flex items-center gap-2">
                 <Workflow className="w-4 h-4" />
-                Pipeline & Architecture
+                Pipeline &amp; Architecture
               </h3>
-              <p className="text-xs font-mono text-slate-300 leading-relaxed bg-black/40 p-3 rounded-xl border border-white/5">
+              <p className="font-mono text-xs text-ink-secondary leading-relaxed">
                 {project.architectureOverview}
               </p>
             </div>
           )}
 
-          {/* Key Features List */}
+          {/* Key Features */}
           <div>
-            <h3 className="text-sm font-bold font-display text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              Key Capabilities & Engineering Solves
+            <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted mb-3 inline-flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-accent-emerald" />
+              Key Capabilities
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {project.keyFeatures.map((feat, idx) => (
-                <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300 p-2.5 rounded-xl bg-slate-900/40 border border-white/5">
-                  <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
-                  <span>{feat}</span>
+              {project.keyFeatures.map((feature) => (
+                <div
+                  key={feature}
+                  className="flex items-start gap-2.5 p-3 rounded-xl bg-bg-elevated/50 border border-line-subtle text-xs text-ink-secondary"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-accent-primary flex-shrink-0 mt-0.5" />
+                  <span>{feature}</span>
                 </div>
               ))}
             </div>
@@ -139,36 +167,45 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           {/* Code Snippet */}
           {project.codeSnippet && (
             <div>
-              <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/5">
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                  <Code2 className="w-4 h-4 text-cyan-400" />
-                  <span>{project.codeSnippet.filename}</span>
-                </div>
+              <div className="flex items-center justify-between pb-2 mb-2 border-b border-line-subtle">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-ink-muted">
+                  <Code2 className="w-4 h-4 text-accent-primary" />
+                  {project.codeSnippet.filename}
+                </span>
                 <button
+                  type="button"
                   onClick={copySnippet}
-                  className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-800 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg-elevated border border-line-subtle text-xs font-mono text-ink-secondary hover:text-ink-primary transition-colors"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? 'Copied!' : 'Copy Code'}</span>
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-accent-emerald" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
                 </button>
               </div>
-
-              <pre className="p-4 rounded-2xl bg-[#050810] border border-white/10 font-mono text-xs text-slate-300 overflow-x-auto leading-relaxed">
+              <pre className="p-4 rounded-2xl bg-bg-elevated/80 border border-line-subtle font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed">
                 <code>{project.codeSnippet.code}</code>
               </pre>
             </div>
           )}
 
-          {/* Tech Stack Pills */}
+          {/* Tech Stack */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <span className="block font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-2">
               Technology Stack
-            </h3>
+            </span>
             <div className="flex flex-wrap gap-2">
-              {project.techStack.map((tech, idx) => (
+              {project.techStack.map((tech) => (
                 <span
-                  key={idx}
-                  className="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/10 text-slate-200 text-xs font-mono"
+                  key={tech}
+                  className="px-3 py-1 rounded-lg bg-bg-elevated border border-line-subtle font-mono text-xs text-ink-secondary"
                 >
                   {tech}
                 </span>
@@ -176,34 +213,32 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
           </div>
 
-          {/* Footer CTAs */}
-          <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+          {/* Footer Actions */}
+          <div className="pt-4 border-t border-line-subtle flex flex-wrap items-center justify-between gap-3">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => sounds.playClick()}
-              className="px-5 py-2.5 rounded-xl bg-slate-800 border border-white/10 hover:border-cyan-400 text-white font-medium text-xs flex items-center gap-2 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-bg-elevated border border-line-subtle hover:border-line-strong text-ink-primary text-xs font-semibold transition-colors"
             >
               <GithubIcon className="w-4 h-4" />
-              <span>View GitHub Repository</span>
+              <span>View Repository</span>
             </a>
 
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
+            {project.id === 'employee-attrition-prediction' && (
+              <button
+                type="button"
                 onClick={() => {
-                  sounds.playClick();
                   onClose();
+                  onJumpToSimulator();
                 }}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/20"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent-primary text-white dark:text-slate-950 text-xs font-semibold hover:opacity-90 transition-opacity"
               >
-                <span>Try Live Interactive Simulator</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+                <BrainCircuit className="w-4 h-4" />
+                <span>Open Interactive Simulator</span>
+              </button>
             )}
           </div>
-
         </div>
       </div>
     </div>
